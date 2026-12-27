@@ -118,7 +118,9 @@ share one settings file.
 | `tools\CharSelectApply\` | Exporter: patches the original exe constants + swaps `.bsr` entries |
 | `targets.py`, `build.cmd` | Build description for the VS2005/Ninja build (`client`, `charselectapply`) |
 
-The rest of the tree is the OpenVSRO client/server rewrite this preview builds on.
+The rest of the tree is the OpenVSRO client rewrite this preview builds on, trimmed
+to the files the preview build actually uses (server modules removed; `targets.py`
+keeps only the client, GFXFileManager, and exporter targets).
 
 ## Disclaimer
 
