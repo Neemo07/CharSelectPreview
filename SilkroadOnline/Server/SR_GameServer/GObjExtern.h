@@ -1,0 +1,83 @@
+#pragma once
+
+#include <winsock2.h>
+#include <windows.h>
+
+#include "ServerCommon/RefRecords.h"            // RefSkill
+#include "SR_GameServer/GameServerExtern.h"
+#include "SR_GameServer/GObjChar.h"
+
+// The calls the formulas and the game world (CGame) make into the game objects and the data
+// they read. The classes belong to later parts; the free functions stand for their virtual slots
+// (numbers in the comments) and the inline accessors for fields at fixed offsets. The owners
+// replace them with the members.
+
+class CGObjChar;
+
+class CGObjPC;
+
+struct RefSkill;
+
+class CGItem;
+
+// ---------------------------------------------------------------------------------------------
+// Provided by GS34 / GS36 (CGObjChar, the base of the players, monsters and NPCs)
+
+// slot 87 (+0x15C, __cdecl): the debug message of the character.
+// A wrapper cannot forward the variadic slot (OutputChatMsg): the owner calls
+// GObj_Cast(pChar)->OutputChatMsg(...) at the call sites.
+// GObjChar_DebugPrintf: IGObj::OutputChatMsg (slot 87; nullsub_1 0x66B100 for the characters; LINKGAP pass 3).
+
+// GObjChar_GetSlot332: CGObjChar::GetRefObjDword250 (slot 332).
+
+// GObjChar_GetEquippedItem: CGObjChar::GetInventoryItem (slot 350).
+
+// GObjChar_GetSlot359: CGObjChar::vf359 (slot 359).
+
+// sub_5A0330: the active parameter (buff value) with the ID in the list at +0xA30, NULL when
+// there is none.
+struct GOBJ_PARAM_VALUE
+{
+    DWORD   dwID;           // +0
+    DWORD   dwValue;        // +4
+};
+
+// GObjChar_FindParamValue: CGCharSkillBlock::FindParam (sub_5A0330 on +0xA30; asm 0x40F60D; LINKGAP pass 3).
+
+
+// The experience / SP rates (+0x1CD8 / +0x1CDC) are CGObjPC::m_fExpRate / m_fSpRate, the party
+// (+0x1CB8; BYTE +0x10 bit 0 enables the level bonus of the experience, 40FFE0)
+// CGObjPC::GetParty (GObjPC.h).
+
+// ---------------------------------------------------------------------------------------------
+// The attack ranges of a weapon: CGItem::GetPhyAttackMin .. GetMagAttackMax (GItemEquip.cpp).
+
+// ---------------------------------------------------------------------------------------------
+// Provided by the skill part (RefSkill, the data of a skill the formulas get)
+
+// +0x230: the attack block of the skill.
+struct SKILL_ATTACK
+{
+    DWORD   dwFlags;        // +0  SKILL_ATTACK_*
+    DWORD   dwPercent;      // +4  damage percent
+    DWORD   dwMin;          // +8  added minimum attack point
+    DWORD   dwMax;          // +C  added maximum attack point
+};
+
+enum
+{
+    SKILL_ATTACK_RATE_A     = 0x01,     // parameters 0x80 / 0x82 raise the damage
+    SKILL_ATTACK_RATE_B     = 0x02,     // parameters 0x81 / 0x83 raise the damage
+    SKILL_ATTACK_PHYSICAL   = 0x04,
+    SKILL_ATTACK_MAGICAL    = 0x08,
+};
+
+// The attack of a skill is its SKILLPTR_att parameter block; the parameter IDs that change the
+// formulas are the blocks +0x400 .. +0x560 (RefSkill::ParamValueAt, NULL without one).
+
+
+// g_bFormulaDebugMessage (0xC82530): GameConfig.h.
+
+// ---------------------------------------------------------------------------------------------
+// Provided by GS121 (CReferenceData)
+

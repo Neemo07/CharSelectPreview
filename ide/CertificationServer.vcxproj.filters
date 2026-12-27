@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- The Solution Explorer folders of CertificationServer.vcxproj: the source tree, one folder per
+     directory. Written by tools\gen_ide_projects.py. -->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="res">
+      <UniqueIdentifier>{0A77639C-29B1-5AD2-9130-428F8819B310}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\JMX_CommonServers\CertificationServer\BillingServer.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\CertificationServer\CertDB.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\CertificationServer\CertificationMainProcess.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\CertificationServer\CertificationServer.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\CertificationServer\WinMain.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\JMX_CommonServers\CertificationServer\BillingServer.h" />
+    <ClInclude Include="..\JMX_CommonServers\CertificationServer\CertDB.h" />
+    <ClInclude Include="..\JMX_CommonServers\CertificationServer\CertificationMainProcess.h" />
+    <ClInclude Include="..\JMX_CommonServers\CertificationServer\CertificationServer.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\JMX_CommonServers\CertificationServer\res\ServerFrameworkRes.rc"><Filter>res</Filter></None>
+  </ItemGroup>
+</Project>
